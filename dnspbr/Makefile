@@ -5,9 +5,9 @@ PKG_VERSION:=1.2.2
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_URL:=https://github.com/postmdk/dnspbr.git
-PKG_SOURCE_VERSION:=a1f1d45b1e5d8d6b5bbadf2f1ff1d439065f3320
-PKG_MIRROR_HASH:=4b6d4d6f48f83cb842c99b4d6aebe5754c1f1e49429684a8026be0c5b179a9db
+PKG_SOURCE_URL:=https://github.com/postmdk/ldnspbr.git
+PKG_SOURCE_VERSION:=e7ad4972954eb5457a206438579d6f2053239f6667579803e02659ec9b67a485
+PKG_MIRROR_HASH:=skip
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 
@@ -20,7 +20,7 @@ define Package/dnspbr
 	SECTION:=net
 	CATEGORY:=Network
 	TITLE:=DNS-based policy routing helper
-	DEPENDS:=+libstdcpp +libpthread +libldns +nftables
+	DEPENDS:=+libstdcpp +libpthread +nftables
 endef
 
 define Build/Compile
@@ -28,7 +28,7 @@ define Build/Compile
 		-C $(PKG_BUILD_DIR) \
 		CXX="$(TARGET_CXX)" \
 		CXXFLAGS="$(TARGET_CXXFLAGS) -std=c++17 -O2 -DVERSION=\\\"$(PKG_VERSION)\\\"" \
-		LDFLAGS="$(TARGET_LDFLAGS) -lldns -lnftables -pthread"
+		LDFLAGS="$(TARGET_LDFLAGS) -lnftables -pthread"
 endef
 
 define Package/dnspbr/install
